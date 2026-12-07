@@ -21,6 +21,9 @@ class ServerQueueSetupCommand extends Command
 {
     use HasDeployConfigTrait;
 
+    protected string $description = 'Set up a queue worker on a server';
+    protected string $usage = '[<env>] --name=<worker> [--queue=<name>] [--workers=<n>] [--cooldown=<sec>] [--stop-wait=<sec>]';
+
     public function run()
     {
         $config = $this->loadConfig();

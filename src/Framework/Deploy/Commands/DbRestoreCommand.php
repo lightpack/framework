@@ -18,6 +18,9 @@ class DbRestoreCommand extends Command
 {
     use HasDeployConfigTrait;
 
+    protected string $description = 'Restore a database backup on a server';
+    protected string $usage = '[<env>] --file=<path>';
+
     public function run()
     {
         $config = $this->loadConfig();

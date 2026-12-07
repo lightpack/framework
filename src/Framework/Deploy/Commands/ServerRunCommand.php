@@ -15,6 +15,9 @@ class ServerRunCommand extends Command
 {
     use HasDeployConfigTrait;
 
+    protected string $description = 'Run a shell command on a server';
+    protected string $usage = '[<env>] --cmd=<command>';
+
     public function run()
     {
         $config = $this->loadConfig();

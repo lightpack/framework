@@ -2,9 +2,12 @@
 
 namespace Lightpack\Testing;
 
+use Lightpack\AI\Tools\ToolExecutor;
 use Lightpack\App;
 use Lightpack\Container\Container;
+use Lightpack\Http\Http;
 use Lightpack\Http\Response;
+use Lightpack\Jobs\Connection;
 use Lightpack\Mail\Mail;
 use PHPUnit\Framework\TestCase as BaseTestCase;
 
@@ -14,8 +17,11 @@ use PHPUnit\Framework\TestCase as BaseTestCase;
  */
 class TestCase extends BaseTestCase
 {
+    use AiAssertionTrait;
     use AssertionTrait;
     use FileUploadTrait;
+    use HttpAssertionTrait;
+    use JobAssertionTrait;
     use MailAssertionTrait;
 
     protected Container $container;
@@ -32,6 +38,9 @@ class TestCase extends BaseTestCase
         $this->container = Container::getInstance();
 
         Mail::clearSentMails();
+        Http::clearFakes();
+        Connection::setEngine(null);
+        ToolExecutor::onInvoke(null);
 
         // Reset all superglobals that carry request state between tests.
         $_POST = [];

@@ -6,6 +6,9 @@ use Lightpack\Console\Command;
 
 class CreateConfig extends Command
 {
+    protected string $description = 'Create a new configuration file';
+    protected string $usage = '[<name>] [--support=<config>] [--force]';
+
     public function run()
     {
         $force = $this->args->has('force');

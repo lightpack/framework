@@ -9,6 +9,9 @@ use Lightpack\Database\Migrations\Migrator;
 
 class RunMigrationDown extends Command
 {
+    protected string $description = 'Rollback database migrations';
+    protected string $usage = '[<steps>] [--steps=<n>] [--all] [--force]';
+
     public function run()
     {
         if (! file_exists(DIR_ROOT . '/.env')) {

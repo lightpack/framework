@@ -7,6 +7,9 @@ use Lightpack\Console\Views\MigrationView;
 
 class CreateMigration extends Command
 {
+    protected string $description = 'Create a new database migration';
+    protected string $usage = '[<name>] [--support=<schema>] [--force]';
+
     public function run()
     {
         $schemas = self::getPredefinedSchemas();

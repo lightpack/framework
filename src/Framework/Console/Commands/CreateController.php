@@ -8,6 +8,9 @@ use Lightpack\File\File;
 
 class CreateController extends Command
 {
+    protected string $description = 'Create a new controller class';
+    protected string $usage = '<name> [--force]';
+
     public function run()
     {
         $className = $this->args->argument(0);

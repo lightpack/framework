@@ -23,6 +23,9 @@ class DbDropCommand extends Command
 {
     use HasDeployConfigTrait;
 
+    protected string $description = 'Drop a database on a server';
+    protected string $usage = '[<env>] [--db=<name>] [--user=<name>]';
+
     public function run()
     {
         $config = $this->loadConfig();

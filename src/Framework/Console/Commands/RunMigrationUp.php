@@ -9,6 +9,9 @@ use Lightpack\Database\Migrations\Migrator;
 
 class RunMigrationUp extends Command
 {
+    protected string $description = 'Run pending database migrations';
+    protected string $usage = '[--force]';
+
     public function run()
     {
         if (! file_exists(DIR_ROOT . '/.env')) {

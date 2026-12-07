@@ -18,6 +18,9 @@ use Lightpack\Console\Command;
  */
 class CreateLangCommand extends Command
 {
+    protected string $description = 'Create a language file';
+    protected string $usage = '[<name>] [--locale=<code>] [--support=<file>] [--force]';
+
     public function run()
     {
         $force = $this->args->has('force');

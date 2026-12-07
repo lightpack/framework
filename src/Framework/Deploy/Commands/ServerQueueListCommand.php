@@ -16,6 +16,9 @@ class ServerQueueListCommand extends Command
 {
     use HasDeployConfigTrait;
 
+    protected string $description = 'List queue workers on a server';
+    protected string $usage = '[<env>]';
+
     public function run()
     {
         $config = $this->loadConfig();

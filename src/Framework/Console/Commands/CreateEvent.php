@@ -7,6 +7,9 @@ use Lightpack\Console\Views\EventView;
 
 class CreateEvent extends Command
 {
+    protected string $description = 'Create a new event class';
+    protected string $usage = '<name> [--force]';
+
     public function run()
     {
         $className = $this->args->argument(0);

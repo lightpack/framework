@@ -6,6 +6,8 @@ use Lightpack\Console\Command;
 
 class LinkStorage extends Command
 {
+    protected string $description = 'Symlink public/uploads to storage/uploads/public';
+
     public function run()
     {
         $target = DIR_ROOT . '/storage/uploads/public';

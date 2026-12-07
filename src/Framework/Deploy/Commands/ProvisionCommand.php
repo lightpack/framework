@@ -23,6 +23,9 @@ class ProvisionCommand extends Command
 {
     use HasDeployConfigTrait;
 
+    protected string $description = 'Provision a new application server';
+    protected string $usage = '[<env>] [--init-user=<user>] [--php=<ver>] [--db-name=<db>] [--db-user=<user>] [--timezone=<tz>]';
+
     public function run()
     {
         $config = $this->loadConfig();

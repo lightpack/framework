@@ -18,6 +18,9 @@ class RollbackCommand extends Command
 {
     use HasDeployConfigTrait;
 
+    protected string $description = 'Rollback to a previous deployment';
+    protected string $usage = '[<env>] [--steps=<n>]';
+
     public function run()
     {
         $config = $this->loadConfig();

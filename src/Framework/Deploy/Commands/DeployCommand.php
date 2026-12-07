@@ -18,6 +18,9 @@ class DeployCommand extends Command
 {
     use HasDeployConfigTrait;
 
+    protected string $description = 'Deploy the application to a server';
+    protected string $usage = '[<env>]';
+
     public function run()
     {
         $config = $this->loadConfig();

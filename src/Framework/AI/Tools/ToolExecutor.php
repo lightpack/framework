@@ -12,9 +12,26 @@ class ToolExecutor
 {
     private array $tools = [];
 
+    /**
+     * Optional observer called after every tool execution as
+     * fn(string $toolName, array $params, mixed $result).
+     * Null by default so production never records invocations.
+     */
+    private static $onInvoke = null;
+
     public function __construct(array $tools = [])
     {
         $this->tools = $tools;
+    }
+
+    /**
+     * Register (or clear, with null) a tool-invocation observer.
+     * The observer receives fn(string $toolName, array $params, mixed $result)
+     * after each invokeTool call, on success or failure.
+     */
+    public static function onInvoke(?callable $fn): void
+    {
+        self::$onInvoke = $fn;
     }
 
     /**
@@ -126,12 +143,20 @@ class ToolExecutor
         try {
             $result = ToolInvoker::invoke($toolDef['fn'], $params);
 
+            if (self::$onInvoke !== null) {
+                (self::$onInvoke)($toolName, $params, $result);
+            }
+
             return [
                 'success' => true,
                 'result' => $result,
                 'error' => null,
             ];
         } catch (\Throwable $e) {
+            if (self::$onInvoke !== null) {
+                (self::$onInvoke)($toolName, $params, null);
+            }
+
             return [
                 'success' => false,
                 'result' => null,

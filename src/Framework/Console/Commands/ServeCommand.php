@@ -9,6 +9,9 @@ class ServeCommand extends Command
 {
     use WatchesEnvTrait;
 
+    protected string $description = 'Start the local development server';
+    protected string $usage = '[--host=<ip>] [--port=<port>]';
+
     public function run()
     {
         chdir(DIR_ROOT);

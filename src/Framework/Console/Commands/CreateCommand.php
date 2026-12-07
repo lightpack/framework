@@ -7,6 +7,9 @@ use Lightpack\Console\Views\CommandView;
 
 class CreateCommand extends Command
 {
+    protected string $description = 'Create a new console command class';
+    protected string $usage = '<name> [--force]';
+
     public function run()
     {
         $className = $this->args->argument(0);

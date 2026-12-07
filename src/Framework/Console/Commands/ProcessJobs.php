@@ -10,6 +10,9 @@ class ProcessJobs extends Command
 {
     use WatchesEnvTrait;
 
+    protected string $description = 'Process jobs from the queue';
+    protected string $usage = '[--queue=<name>] [--sleep=<sec>] [--cooldown=<sec>] [--no-watch]';
+
     public function run()
     {
         $queues = $this->parseQueueArgument() ?? ['default'];

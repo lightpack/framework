@@ -19,6 +19,9 @@ class ServerQueueLogsViewCommand extends Command
 {
     use HasDeployConfigTrait;
 
+    protected string $description = 'View queue worker logs on a server';
+    protected string $usage = '[<env>] --name=<worker> [--lines=<n>]';
+
     public function run()
     {
         $config = $this->loadConfig();

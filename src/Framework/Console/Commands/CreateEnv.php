@@ -7,6 +7,8 @@ use Lightpack\File\File;
 
 class CreateEnv extends Command
 {
+    protected string $description = 'Create a .env file from .env.example';
+
     public function run()
     {
         $file = new File;

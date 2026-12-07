@@ -8,6 +8,8 @@ use Lightpack\Utils\Str;
 
 class GenerateAppKey extends Command
 {
+    protected string $description = 'Generate a new APP_KEY and write it to .env';
+
     public function run()
     {
         $file = new File;

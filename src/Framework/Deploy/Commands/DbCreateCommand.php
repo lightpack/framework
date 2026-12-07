@@ -24,6 +24,9 @@ class DbCreateCommand extends Command
 {
     use HasDeployConfigTrait;
 
+    protected string $description = 'Create a database on a server';
+    protected string $usage = '[<env>] [--db=<name>] [--user=<name>]';
+
     public function run()
     {
         $config = $this->loadConfig();

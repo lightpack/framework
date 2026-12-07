@@ -7,6 +7,8 @@ use Lightpack\Schedule\Schedule;
 
 class ScheduleEvents extends Command
 {
+    protected string $description = 'Run due scheduled events';
+
     /** @var Schedule */
     protected $schedule;
 

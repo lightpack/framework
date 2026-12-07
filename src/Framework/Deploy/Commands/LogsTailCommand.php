@@ -16,6 +16,9 @@ class LogsTailCommand extends Command
 {
     use HasDeployConfigTrait;
 
+    protected string $description = 'Tail a log file on a server';
+    protected string $usage = '[<env>] --file=<path>';
+
     public function run()
     {
         $config = $this->loadConfig();

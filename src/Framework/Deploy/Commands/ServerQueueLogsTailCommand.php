@@ -18,6 +18,9 @@ class ServerQueueLogsTailCommand extends Command
 {
     use HasDeployConfigTrait;
 
+    protected string $description = 'Tail queue worker logs on a server';
+    protected string $usage = '[<env>] --name=<worker>';
+
     public function run()
     {
         $config = $this->loadConfig();

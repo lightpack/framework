@@ -7,6 +7,9 @@ use Lightpack\File\File;
 
 class WatchCommand extends Command
 {
+    protected string $description = 'Watch files and run a command on changes';
+    protected string $usage = '--path=<paths> --run=<command> [--ext=<exts>] [--test]';
+
     private $paths = [];
     private $extensions = [];
     private $fileHashes = [];

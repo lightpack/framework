@@ -16,6 +16,9 @@ class ServerQueueRestartCommand extends Command
 {
     use HasDeployConfigTrait;
 
+    protected string $description = 'Restart a queue worker on a server';
+    protected string $usage = '[<env>] --name=<worker>';
+
     public function run()
     {
         $config = $this->loadConfig();

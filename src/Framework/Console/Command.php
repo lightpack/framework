@@ -11,6 +11,18 @@ abstract class Command
     public const SUCCESS = 0;
     public const FAILURE = 1;
 
+    /**
+     * Short description shown by the `list` command.
+     */
+    protected string $description = '';
+
+    /**
+     * Optional argument/option signature shown next to the command name,
+     * e.g. '<name> [--force]'. Positional arguments only; exclude the
+     * command name itself.
+     */
+    protected string $usage = '';
+
     protected Args $args;
     protected Output $output;
     protected Prompt $prompt;
@@ -23,6 +35,22 @@ abstract class Command
         $this->args = new Args($arguments);
         $this->output = new Output;
         $this->prompt = new Prompt;
+    }
+
+    /**
+     * Short description of what the command does.
+     */
+    public function describe(): string
+    {
+        return $this->description;
+    }
+
+    /**
+     * Argument/option signature (without the command name).
+     */
+    public function usage(): string
+    {
+        return $this->usage;
     }
 
     /**

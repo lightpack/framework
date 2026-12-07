@@ -15,6 +15,9 @@ class SiteRemoveCommand extends Command
 {
     use HasDeployConfigTrait;
 
+    protected string $description = 'Remove a site from a server';
+    protected string $usage = '[<env>] --domain=<domain>';
+
     public function run()
     {
         $config = $this->loadConfig();
