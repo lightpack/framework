@@ -20,6 +20,9 @@ class EnvPullCommand extends Command
 {
     use HasDeployConfigTrait;
 
+    protected string $description = 'Pull the remote .env file from a server';
+    protected string $usage = '[<env>] [--output=<file>]';
+
     public function run()
     {
         $config = $this->loadConfig();

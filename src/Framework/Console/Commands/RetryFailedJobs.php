@@ -7,6 +7,9 @@ use Lightpack\Jobs\Connection;
 
 class RetryFailedJobs extends Command
 {
+    protected string $description = 'Retry a failed queued job';
+    protected string $usage = '[<id>] [--queue=<name>]';
+
     public function run()
     {
         $engine = Connection::getJobEngine();

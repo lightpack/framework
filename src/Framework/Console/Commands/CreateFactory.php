@@ -8,6 +8,9 @@ use Lightpack\File\File;
 
 class CreateFactory extends Command
 {
+    protected string $description = 'Create a new model factory class';
+    protected string $usage = '<name> [--model=<model>] [--force]';
+
     public function run()
     {
         $className = $this->args->argument(0);

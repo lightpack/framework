@@ -7,6 +7,9 @@ use Lightpack\Console\Views\ToolView;
 
 class CreateTool extends Command
 {
+    protected string $description = 'Create a new AI tool class';
+    protected string $usage = '<name> [--force]';
+
     public function run()
     {
         $className = $this->args->argument(0);

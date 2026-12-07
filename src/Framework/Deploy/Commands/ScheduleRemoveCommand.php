@@ -18,6 +18,9 @@ class ScheduleRemoveCommand extends Command
 {
     use HasDeployConfigTrait;
 
+    protected string $description = 'Remove the scheduler cron from a server';
+    protected string $usage = '[<env>]';
+
     public function run()
     {
         $config = $this->loadConfig();

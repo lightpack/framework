@@ -7,6 +7,9 @@ use Lightpack\Console\Views\ProviderView;
 
 class CreateProvider extends Command
 {
+    protected string $description = 'Create a new service provider class';
+    protected string $usage = '<name> [--instance] [--force]';
+
     public function run()
     {
         $className = $this->args->argument(0);

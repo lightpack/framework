@@ -7,6 +7,9 @@ use Lightpack\Console\Views\FilterView;
 
 class CreateFilter extends Command
 {
+    protected string $description = 'Create a new request filter class';
+    protected string $usage = '<name> [--force]';
+
     public function run()
     {
         $className = $this->args->argument(0);

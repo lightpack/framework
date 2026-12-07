@@ -20,6 +20,9 @@ class DbBackupCommand extends Command
 {
     use HasDeployConfigTrait;
 
+    protected string $description = 'Back up the database on a server';
+    protected string $usage = '[<env>] [--file=<path>]';
+
     public function run()
     {
         $config = $this->loadConfig();

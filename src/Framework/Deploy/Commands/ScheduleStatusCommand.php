@@ -15,6 +15,9 @@ class ScheduleStatusCommand extends Command
 {
     use HasDeployConfigTrait;
 
+    protected string $description = 'Show scheduler status on a server';
+    protected string $usage = '[<env>]';
+
     public function run()
     {
         $config = $this->loadConfig();

@@ -6,6 +6,9 @@ use Lightpack\Console\Command;
 
 class SeedCommand extends Command
 {
+    protected string $description = 'Run database seeders';
+    protected string $usage = '[<seeder>] [--force]';
+
     public function run()
     {
         $this->output->newline();

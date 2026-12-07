@@ -7,6 +7,9 @@ use Lightpack\Console\Views\SeederView;
 
 class CreateSeeder extends Command
 {
+    protected string $description = 'Create a new database seeder class';
+    protected string $usage = '<name> [--force]';
+
     public function run()
     {
         $className = $this->args->argument(0);

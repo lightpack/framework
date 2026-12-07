@@ -18,6 +18,9 @@ class ScheduleSetupCommand extends Command
 {
     use HasDeployConfigTrait;
 
+    protected string $description = 'Install the scheduler cron on a server';
+    protected string $usage = '[<env>]';
+
     public function run()
     {
         $config = $this->loadConfig();

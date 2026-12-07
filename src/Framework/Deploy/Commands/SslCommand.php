@@ -15,6 +15,9 @@ class SslCommand extends Command
 {
     use HasDeployConfigTrait;
 
+    protected string $description = 'Install an SSL certificate for a site';
+    protected string $usage = '[<env>] --domain=<domain> --email=<email>';
+
     public function run()
     {
         $config = $this->loadConfig();

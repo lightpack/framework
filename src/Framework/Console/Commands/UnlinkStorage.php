@@ -6,6 +6,8 @@ use Lightpack\Console\Command;
 
 class UnlinkStorage extends Command
 {
+    protected string $description = 'Remove the public/uploads symlink';
+
     public function run()
     {
         $link = DIR_ROOT . '/public/uploads';

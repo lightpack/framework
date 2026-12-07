@@ -20,8 +20,10 @@ use Lightpack\Console\Commands\CreateTool;
 use Lightpack\Console\Commands\CreateTransformer;
 use Lightpack\Console\Commands\GenerateAppKey;
 use Lightpack\Console\Commands\LinkStorage;
+use Lightpack\Console\Commands\ListCommands;
 use Lightpack\Console\Commands\ProcessJobs;
 use Lightpack\Console\Commands\RetryFailedJobs;
+use Lightpack\Console\Commands\RouteListCommand;
 use Lightpack\Console\Commands\RunMigrationDown;
 use Lightpack\Console\Commands\RunMigrationUp;
 use Lightpack\Console\Commands\ScheduleEvents;
@@ -65,6 +67,7 @@ class Console
         'create:filter' => CreateFilter::class,
         'create:command' => CreateCommand::class,
         'link:storage' => LinkStorage::class,
+        'list' => ListCommands::class,
         'unlink:storage' => UnlinkStorage::class,
         'create:provider' => CreateProvider::class,
         'create:migration' => CreateMigration::class,
@@ -112,6 +115,7 @@ class Console
         'jobs:retry' => RetryFailedJobs::class,
         'create:tool' => CreateTool::class,
         'create:lang' => CreateLangCommand::class,
+        'route:list' => RouteListCommand::class,
     ];
 
     public static function register(string $command, Command $handler)
@@ -122,7 +126,7 @@ class Console
     public static function getCommandHandler(string $command, array $arguments = [])
     {
         if (! isset(self::$commands[$command])) {
-            fputs(STDERR, "Invalid command: {$command}\n");
+            fputs(STDERR, "Invalid command: {$command}. Run 'list' to see all commands.\n");
             exit(1);
         }
 
@@ -135,8 +139,7 @@ class Console
     public static function run(?string $command = null, array $arguments = [])
     {
         if ($command === null) {
-            fputs(STDOUT, "Need help? https://lightpack.github.io/docs/#/console\n");
-            exit(0);
+            $command = 'list';
         }
 
         $handler = self::getCommandHandler($command, $arguments);

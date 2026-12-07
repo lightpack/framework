@@ -15,6 +15,9 @@ class SiteAddCommand extends Command
 {
     use HasDeployConfigTrait;
 
+    protected string $description = 'Add a site to a server';
+    protected string $usage = '[<env>] --domain=<domain>';
+
     public function run()
     {
         $config = $this->loadConfig();

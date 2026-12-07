@@ -7,6 +7,9 @@ use Lightpack\Console\Views\JobView;
 
 class CreateJob extends Command
 {
+    protected string $description = 'Create a new job class';
+    protected string $usage = '<name> [--force]';
+
     public function run()
     {
         $className = $this->args->argument(0);

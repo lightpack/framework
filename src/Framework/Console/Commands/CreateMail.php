@@ -7,6 +7,9 @@ use Lightpack\Console\Views\MailView;
 
 class CreateMail extends Command
 {
+    protected string $description = 'Create a new mail class';
+    protected string $usage = '<name> [--force]';
+
     public function run()
     {
         $className = $this->args->argument(0);

@@ -17,6 +17,9 @@ class LogsViewCommand extends Command
 {
     use HasDeployConfigTrait;
 
+    protected string $description = 'View a log file on a server';
+    protected string $usage = '[<env>] --file=<path> [--lines=<n>]';
+
     public function run()
     {
         $config = $this->loadConfig();
